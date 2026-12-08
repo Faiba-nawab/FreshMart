@@ -21,7 +21,12 @@ from email_validator import validate_email, EmailNotValidError
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
+secret_key = os.environ.get("SECRET_KEY")
+
+if not secret_key and os.environ.get("RENDER"):
+    raise RuntimeError("SECRET_KEY is required on Render.")
+
+app.config["SECRET_KEY"] = secret_key or "local-development-only-change-me"
 
 database_url = os.environ.get("DATABASE_URL")
 

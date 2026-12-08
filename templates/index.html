@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#183b2b">
+    <title>FreshMart — Virtual Supermarket</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="store"></div>
+
+    <header class="topbar">
+    <a class="logo" href="/">🥬 FreshMart</a>
+    <div class="open-status"><span></span> OPEN DAILY</div>
+
+    <div style="display:flex; align-items:center; gap:12px;">
+        <a href="{{ url_for('profile') }}"
+           style="color:inherit; text-decoration:none; font-weight:600;">
+            ♙ Profile
+        </a>
+
+        <button id="cartButton" class="cart-button">
+            🛒 Cart <b id="cartCount">0</b>
+        </button>
+    </div>
+    </header>
+
+    <section class="intro">
+        <span class="eyebrow">YOUR NEIGHBOURHOOD, REIMAGINED</span>
+        <h1>Good food.<br><em>Good mood.</em></h1>
+        <p>Explore the aisles and discover your everyday favourites.</p>
+        <div class="intro-tags">
+            <span>✦ Fresh produce</span>
+            <span>✦ Everyday essentials</span>
+        </div>
+    </section>
+
+    <div class="mode-switch">
+        <button id="overviewButton" class="mode-button active">◉ Overview</button>
+        <button id="walkButton" class="mode-button">↗ Walk inside</button>
+    </div>
+
+    <div id="hint" class="hint">
+        Drag to rotate · Scroll to zoom · Click a product to shop
+    </div>
+
+    <div id="toast" class="toast">Welcome to FreshMart!</div>
+
+    <section id="productPanel" class="product-panel hidden" role="dialog"
+        aria-modal="true" aria-labelledby="productName" aria-describedby="productDescription"
+        aria-hidden="true">
+        <button id="closeProduct" class="close-button" aria-label="Close">×</button>
+        <div id="productEmoji" class="product-emoji">🛍️</div>
+        <div class="product-details">
+            <small>FRESHMART PICK</small>
+            <h2 id="productName">Product</h2>
+            <p id="productDescription">Everyday grocery essential</p>
+            <strong id="productPrice">₹0.00</strong>
+            <button id="addToCartButton" class="primary-button">Add to cart +</button>
+        </div>
+    </section>
+
+    <aside id="cartPanel" class="cart-panel hidden" role="dialog"
+        aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+        <div class="cart-heading">
+            <div>
+                <small>YOUR BASKET</small>
+                <h2 id="cartTitle">Shopping cart</h2>
+            </div>
+            <button id="closeCart" class="close-button" aria-label="Close">×</button>
+        </div>
+
+        <div id="cartItems" class="cart-items">
+            <p class="empty-cart">Your basket is empty. Explore the aisles!</p>
+        </div>
+
+        <div class="cart-footer">
+            <div class="total-row">
+                <span>Total</span>
+                <strong id="cartTotal">₹0.00</strong>
+            </div>
+            <button type="button" id="checkoutButton" class="primary-button full-button">
+                Checkout
+            </button>
+            <button id="clearCartButton" class="text-button">Clear basket</button>
+        </div>
+    </aside>
+
+    <section id="checkoutModal" class="checkout-modal hidden" role="dialog"
+        aria-modal="true" aria-labelledby="checkoutTitle" aria-hidden="true">
+        <div class="checkout-card">
+            <button id="cancelPaymentButton" class="close-button checkout-close"
+                aria-label="Close">×</button>
+
+            <span class="checkout-kicker">FRESHMART SECURE CHECKOUT</span>
+            <h2 id="checkoutTitle">Complete your payment</h2>
+            <p class="checkout-help">
+                Scan this demo QR-style code to preview the payment step.
+            </p>
+
+            <div class="qr-frame">
+                <canvas id="qrCanvas" width="290" height="290"
+                    aria-label="Demo QR pattern"></canvas>
+            </div>
+
+            <div class="checkout-total">
+                <span>Order total</span>
+                <strong id="checkoutAmount">₹0.00</strong>
+            </div>
+
+            <p class="demo-warning">
+                Demo only — this QR code does not accept real payments.
+            </p>
+
+            <button id="paymentDoneButton" class="primary-button full-button">
+                Payment Done
+            </button>
+        </div>
+    </section>
+
+    <script type="module" src="{{ url_for('static', filename='store.js') }}"></script>
+    <div id="crosshair" aria-hidden="true"></div>
+</body>
+</html>

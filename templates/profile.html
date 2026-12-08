@@ -1,0 +1,1313 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | FreshMart</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --green: #183b2b;
+    --green-light: #dcebdd;
+    --green-hover: #28583a;
+    --cream: #faf9f3;
+    --white: #ffffff;
+    --text: #263b2e;
+    --muted: #78847b;
+    --border: #e2e9e0;
+    --red: #b34b42;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* HEADER */
+header {
+    min-height: 76px;
+    background: var(--green);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+header a.back {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .2s;
+}
+
+header a.back:hover {
+    color: var(--green-light);
+}
+
+/* MAIN PAGE */
+.container {
+    max-width: 1180px;
+    margin: 42px auto;
+    padding: 0 25px;
+}
+
+
+.welcome {
+    margin-bottom: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    animation: appear .5s ease;
+}
+
+.welcome h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    color: var(--green);
+    margin-bottom: 8px;
+}
+
+.welcome p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* PROFILE SUMMARY AT TOP RIGHT */
+.profile-summary {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    flex-shrink: 0;
+}
+
+.profile-summary .avatar {
+    width: 48px;
+    height: 48px;
+    font-size: 23px;
+    margin: 0;
+}
+
+.profile-summary-text {
+    min-width: 0;
+}
+
+.profile-summary .user-name {
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.profile-hint {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.profile-arrow {
+    font-size: 22px;
+    color: #8b9b8e;
+    transition: transform .2s;
+}
+
+.profile-summary:hover .profile-arrow {
+    transform: translateX(4px);
+}
+
+/* CARDS */
+.card {
+    background: var(--white);
+    border: 1px solid #edf0e9;
+    border-radius: 20px;
+    padding: 27px;
+    box-shadow: 0 8px 30px rgba(24, 59, 43, .055);
+    margin-bottom: 22px;
+    animation: appear .6s ease;
+}
+
+.card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    color: var(--green);
+    margin-bottom: 20px;
+}
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--green-light);
+    display: grid;
+    place-items: center;
+    font-size: 27px;
+    flex-shrink: 0;
+}
+
+.profile-summary-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-name {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--green);
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.profile-hint {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.profile-arrow {
+    font-size: 25px;
+    color: #8b9b8e;
+    transition: transform .2s;
+}
+
+.profile-summary:hover .profile-arrow {
+    transform: translateX(4px);
+}
+
+/* PROFILE DETAILS POPUP */
+.profile-modal {
+    max-width: 420px;
+    text-align: left;
+}
+
+.profile-modal-top {
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+.profile-modal-top .avatar {
+    width: 78px;
+    height: 78px;
+    margin: 0 auto 13px;
+    font-size: 35px;
+}
+
+.profile-modal-top h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--green);
+    margin-bottom: 5px;
+}
+
+.profile-modal-top p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.profile-detail-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 5px;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.profile-detail-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #edf4eb;
+    border-radius: 12px;
+    font-size: 17px;
+}
+
+.profile-detail-content {
+    min-width: 0;
+}
+
+.profile-detail-content small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.profile-detail-content strong {
+    display: block;
+    font-size: 14px;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.modal-logout {
+    display: block;
+    width: fit-content;
+    margin: 24px auto 0;
+    padding: 12px 32px;
+    background: #fff0ed;
+    color: var(--red);
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.modal-logout:hover {
+    background: #ffe0da;
+    transform: translateY(-2px);
+}
+
+/* SECTION HEADINGS */
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin-bottom: 0;
+}
+
+.add-btn {
+    border: none;
+    background: #edf4eb;
+    color: var(--green-hover);
+    padding: 10px 16px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+    white-space: nowrap;
+}
+
+.add-btn:hover {
+    background: var(--green-light);
+    transform: translateY(-2px);
+}
+
+/* ADDRESS ITEMS */
+.address-item {
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 13px;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    align-items: flex-start;
+    transition: .2s;
+}
+
+.address-item:hover {
+    border-color: #b4cbb5;
+    box-shadow: 0 5px 18px rgba(24, 59, 43, .05);
+}
+
+.address-label {
+    display: inline-block;
+    background: #edf4eb;
+    color: var(--green-hover);
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.address-text {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #69766d;
+    overflow-wrap: anywhere;
+}
+
+.delete-btn {
+    border: none;
+    background: #fff0ed;
+    color: var(--red);
+    border-radius: 9px;
+    padding: 9px 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.delete-btn:hover {
+    background: #ffe0da;
+}
+
+/* ADDRESS FORM */
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #405446;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #e0e7df;
+    border-radius: 10px;
+    padding: 13px;
+    font: inherit;
+    font-size: 14px;
+    background: #fbfcfa;
+    color: var(--text);
+    outline: none;
+    transition: .2s;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #6c9b75;
+    box-shadow: 0 0 0 3px rgba(108, 155, 117, .13);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.two-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.save-btn {
+    border: none;
+    background: var(--green);
+    color: white;
+    padding: 13px 21px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.save-btn:hover {
+    background: var(--green-hover);
+    transform: translateY(-2px);
+}
+
+.cancel-btn {
+    background: #edf1eb;
+    color: #405446;
+    border: none;
+    padding: 13px 19px;
+    border-radius: 10px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.cancel-btn:hover {
+    background: #e0e8de;
+}
+
+/* ALL POPUPS */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(12, 30, 19, .65);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    overflow-y: auto;
+}
+
+.modal-overlay.show {
+    display: flex;
+    animation: fadeIn .2s ease;
+}
+
+.address-modal {
+    background: var(--white);
+    width: 100%;
+    max-width: 480px;
+    padding: 29px;
+    border: 1px solid #edf0e9;
+    border-radius: 22px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .2);
+    animation: modalPop .25s ease;
+
+    /* Hide scrollbar while preserving scrolling if necessary */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.address-modal::-webkit-scrollbar {
+    display: none;
+}
+
+.profile-modal {
+    max-width: 420px;
+    max-height: none;
+    overflow: visible;
+}
+
+.modal-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.modal-heading h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--green);
+    margin-bottom: 6px;
+}
+
+.modal-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.close-btn {
+    border: none;
+    background: #edf4eb;
+    color: var(--green);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 23px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: .2s;
+}
+
+.close-btn:hover {
+    background: var(--green-light);
+    transform: rotate(90deg);
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+/* ORDERS */
+.order-item {
+    border-bottom: 1px solid #edf0eb;
+    padding: 17px 0;
+}
+
+.order-item:last-child {
+    border-bottom: none;
+}
+
+.order-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+}
+
+.order-top strong {
+    color: var(--green);
+}
+
+.order-status {
+    color: var(--green-hover);
+    background: #edf4eb;
+    padding: 5px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.order-products {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.order-total {
+    font-weight: 700;
+    color: var(--green);
+    margin-top: 10px;
+}
+
+.user-detail {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 9px;
+}
+
+.empty {
+    color: #879188;
+    font-size: 14px;
+    padding: 8px 0;
+}
+
+/* FLASH MESSAGES */
+.flash {
+    padding: 13px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    background: #e6f3e6;
+    color: #28583a;
+}
+
+.flash.error {
+    background: #fff0ed;
+    color: #a33f35;
+}
+
+/* ANIMATIONS */
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes modalPop {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* TABLET */
+@media (max-width: 850px) {
+    .layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+        gap: 17px;
+    }
+
+    .card {
+        padding: 21px;
+    }
+
+    .profile-card {
+        padding: 17px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 650px) {
+    header {
+        min-height: 65px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    header a.back {
+        font-size: 12px;
+    }
+
+    .container {
+        margin: 27px auto;
+        padding: 0 16px;
+    }
+
+    .welcome h1 {
+        font-size: 30px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .profile-card {
+        position: static;
+        margin-bottom: 18px;
+    }
+
+    .card {
+        padding: 20px;
+        border-radius: 16px;
+    }
+}
+
+@media (max-width: 450px) {
+    .two-fields {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .address-item {
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 19px;
+    }
+
+    .address-modal {
+        padding: 21px;
+        border-radius: 17px;
+    }
+
+    .modal-heading h2 {
+        font-size: 22px;
+    }
+
+    .modal-actions {
+        flex-wrap: wrap;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+
+/* FINAL TOP-RIGHT PROFILE POSITION */
+.welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-summary {
+    width: auto;
+    flex-shrink: 0;
+}
+
+.profile-summary-text {
+    flex: initial;
+}
+
+@media (max-width: 650px) {
+    .welcome {
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .welcome h1 {
+        font-size: 27px;
+    }
+
+    .welcome p {
+        font-size: 12px;
+    }
+
+    .profile-summary {
+        gap: 7px;
+    }
+
+    .profile-summary .avatar {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+    }
+
+    .profile-summary .user-name {
+        font-size: 12px;
+    }
+
+    .profile-hint {
+        font-size: 10px;
+    }
+
+    .profile-arrow {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 380px) {
+    .profile-summary .profile-hint {
+        display: none;
+    }
+}
+
+
+/* DELETE CONFIRMATION MODAL */
+
+.delete-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 35, 25, 0.58);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.delete-overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.delete-modal {
+    width: 100%;
+    max-width: 390px;
+    background: #fffdf7;
+    border-radius: 24px;
+    padding: 34px 28px 28px;
+    text-align: center;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.22);
+
+    transform: translateY(20px) scale(0.94);
+    transition: transform 0.3s cubic-bezier(.2,.8,.2,1);
+}
+
+.delete-overlay.show .delete-modal {
+    transform: translateY(0) scale(1);
+}
+
+.delete-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #fff0e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #d65b42;
+    font-size: 32px;
+    font-weight: 700;
+    border: 1px solid #f7d7ca;
+}
+
+.delete-modal h2 {
+    color: #183b2b;
+    font-size: 23px;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.delete-modal p {
+    color: #777b73;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 auto 26px;
+    max-width: 290px;
+}
+
+.delete-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.delete-actions button {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 13px 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.delete-actions button:hover {
+    transform: translateY(-2px);
+}
+
+.keep-btn {
+    background: #edf2ed;
+    color: #234b35;
+}
+
+.keep-btn:hover {
+    background: #dfe9df;
+}
+
+.confirm-delete-btn {
+    background: #c95743;
+    color: white;
+}
+
+.confirm-delete-btn:hover {
+    background: #ad4433;
+}
+
+@media (max-width: 420px) {
+    .delete-modal {
+        padding: 28px 20px 22px;
+    }
+
+    .delete-modal h2 {
+        font-size: 21px;
+    }
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a class="logo" href="/">🥬 FreshMart</a>
+    <a class="back" href="/">← Back to supermarket</a>
+</header>
+
+
+<main class="container">
+
+    <!-- PAGE HEADING + PROFILE SUMMARY -->
+    <div class="welcome">
+
+        <div>
+            <h1>My Account</h1>
+            <p>Manage your profile, delivery addresses and orders.</p>
+        </div>
+
+        <button type="button"
+                class="profile-summary"
+                onclick="openProfileModal()">
+
+            <div class="avatar">👤</div>
+
+            <div class="profile-summary-text">
+                <div class="user-name">{{ current_user.name }}</div>
+                <div class="profile-hint">View profile details</div>
+            </div>
+
+            <span class="profile-arrow">›</span>
+
+        </button>
+
+    </div>
+
+    <!-- FLASH MESSAGES -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+
+    <!-- DELIVERY ADDRESSES: FULL WIDTH -->
+    <section class="card">
+
+        <div class="section-heading">
+            <h2>📍 My delivery addresses</h2>
+
+            <button type="button"
+                    class="add-btn"
+                    onclick="openAddressModal()">
+                + Add
+            </button>
+        </div>
+
+        {% if addresses %}
+            {% for address in addresses %}
+
+                <div class="address-item">
+
+                    <div>
+                        <span class="address-label">
+                            {{ address.label }}
+                        </span>
+
+                        <div class="address-text">
+                            {{ address.full_address }}<br>
+                            {{ address.city }} – {{ address.pincode }}
+                        </div>
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('delete_address', address_id=address.id) }}"
+                          onsubmit="return confirm('Delete this address?');">
+
+                        <button type="button"
+                                class="delete-btn"
+                                onclick="openDeleteModal(this)">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+        {% else %}
+
+            <p class="empty">
+                You haven't saved any delivery addresses yet.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- ORDER HISTORY: FULL WIDTH -->
+    <section class="card">
+
+        <h2>🛍️ My orders</h2>
+
+        {% if orders %}
+            {% for order in orders %}
+
+                <div class="order-item">
+
+                    <div class="order-top">
+                        <strong>Order #{{ order.id }}</strong>
+
+                        <span class="order-status">
+                            {{ order.status }}
+                        </span>
+                    </div>
+
+                    <div class="order-products">
+                        {% for item in order.items %}
+                            {{ item.product_name }}
+                            × {{ item.quantity }}<br>
+                        {% endfor %}
+                    </div>
+
+                    <div class="order-total">
+                        Total: ₹{{ "%.2f"|format(order.total) }}
+                    </div>
+
+                    <div class="user-detail">
+                        {{ order.created_at.strftime("%d %b %Y, %I:%M %p") }}
+                    </div>
+
+                </div>
+
+            {% endfor %}
+        {% else %}
+
+            <p class="empty">
+                No orders yet. Your purchases will appear here.
+            </p>
+
+        {% endif %}
+
+    </section>
+
+
+    <!-- PROFILE DETAILS POPUP -->
+    <div class="modal-overlay"
+         id="profileModal"
+         onclick="outsideProfileClick(event)">
+
+        <div class="address-modal profile-modal">
+
+            <div class="modal-heading">
+                <div></div>
+
+                <button type="button"
+                        class="close-btn"
+                        onclick="closeProfileModal()">
+                    ×
+                </button>
+            </div>
+
+            <div class="profile-modal-top">
+                <div class="avatar">👤</div>
+
+                <h2>{{ current_user.name }}</h2>
+                <p>My account information</p>
+            </div>
+
+            <div class="profile-detail-row">
+                <div class="profile-detail-icon">👤</div>
+
+                <div class="profile-detail-content">
+                    <small>Full name</small>
+                    <strong>{{ current_user.name }}</strong>
+                </div>
+            </div>
+
+            <div class="profile-detail-row">
+                <div class="profile-detail-icon">✉️</div>
+
+                <div class="profile-detail-content">
+                    <small>Email address</small>
+                    <strong>{{ current_user.email }}</strong>
+                </div>
+            </div>
+
+            <div class="profile-detail-row">
+                <div class="profile-detail-icon">☎️</div>
+
+                <div class="profile-detail-content">
+                    <small>Phone number</small>
+                    <strong>{{ current_user.phone }}</strong>
+                </div>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="modal-logout">
+                Log out →
+            </a>
+
+        </div>
+    </div>
+
+
+    <!-- ADD ADDRESS POPUP -->
+    <div class="modal-overlay"
+         id="addressModal"
+         onclick="outsideClick(event)">
+
+        <div class="address-modal">
+
+            <div class="modal-heading">
+                <div>
+                    <h2>Add delivery address</h2>
+                    <p>Where should we deliver your groceries?</p>
+                </div>
+
+                <button type="button"
+                        class="close-btn"
+                        onclick="closeAddressModal()">
+                    ×
+                </button>
+            </div>
+
+            <form action="{{ url_for('add_address') }}" method="POST">
+
+                <div class="field">
+                    <label>Address type</label>
+
+                    <select name="label" required>
+                        <option value="Home">Home</option>
+                        <option value="Work">Work</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Full address</label>
+
+                    <textarea name="full_address"
+                              placeholder="House name, street, locality..."
+                              maxlength="500"
+                              required></textarea>
+                </div>
+
+                <div class="two-fields">
+
+                    <div class="field">
+                        <label>City</label>
+
+                        <input type="text"
+                               name="city"
+                               placeholder="Enter city"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="field">
+                        <label>PIN code</label>
+
+                        <input type="text"
+                               name="pincode"
+                               placeholder="6-digit PIN"
+                               inputmode="numeric"
+                               pattern="[0-9]{6}"
+                               maxlength="6"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="modal-actions">
+
+                    <button type="button"
+                            class="cancel-btn"
+                            onclick="closeAddressModal()">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Save address
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</main>
+
+<script>
+   
+const addressModal = document.getElementById("addressModal");
+const profileModal = document.getElementById("profileModal");
+
+function openAddressModal() {
+    addressModal.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeAddressModal() {
+    addressModal.classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function outsideClick(event) {
+    if (event.target === addressModal) {
+        closeAddressModal();
+    }
+}
+
+function openProfileModal() {
+    profileModal.classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeProfileModal() {
+    profileModal.classList.remove("show");
+    document.body.style.overflow = "";
+}
+
+function outsideProfileClick(event) {
+    if (event.target === profileModal) {
+        closeProfileModal();
+    }
+}
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeAddressModal();
+        closeProfileModal();
+    }
+});
+
+
+let deleteFormToSubmit = null;
+
+function openDeleteModal(button) {
+    deleteFormToSubmit = button.closest("form");
+
+    document.getElementById("deleteModal").classList.add("show");
+    document.body.style.overflow = "hidden";
+}
+
+function closeDeleteModal() {
+    document.getElementById("deleteModal").classList.remove("show");
+    document.body.style.overflow = "";
+    deleteFormToSubmit = null;
+}
+
+function confirmDelete() {
+    if (deleteFormToSubmit) {
+        deleteFormToSubmit.submit();
+    }
+}
+
+document.getElementById("deleteModal").addEventListener("click", function(event) {
+    if (event.target === this) {
+        closeDeleteModal();
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        closeDeleteModal();
+    }
+});
+
+
+</script>
+
+
+<!-- Delete Confirmation Modal -->
+<div class="delete-overlay" id="deleteModal">
+    <div class="delete-modal">
+        <div class="delete-icon">
+            <span>!</span>
+        </div>
+
+        <h2>Remove this address?</h2>
+
+        <p>
+            Are you sure you want to delete this saved address?
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-actions">
+            <button type="button" class="keep-btn"
+                    onclick="closeDeleteModal()">
+                Keep it
+            </button>
+
+            <button type="button" class="confirm-delete-btn"
+                    onclick="confirmDelete()">
+                Yes, delete
+            </button>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

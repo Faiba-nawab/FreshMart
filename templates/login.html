@@ -1,0 +1,518 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome Back | FreshMart</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap');
+
+* { box-sizing: border-box; }
+
+:root {
+    --green: #183b2b;
+    --cream: #faf9f3;
+    --muted: #78847b;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--green);
+}
+
+.auth-layout {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+}
+
+/* BRAND PANEL */
+
+.brand-panel {
+    background: var(--green);
+    color: white;
+    padding: 35px 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    animation: revealLeft .9s ease both;
+}
+
+.brand-panel::before,
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    border: 1px solid #ffffff18;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.brand-panel::before {
+    width: 480px;
+    height: 480px;
+    right: -180px;
+    top: 10%;
+}
+
+.brand-panel::after {
+    width: 330px;
+    height: 330px;
+    right: -100px;
+    top: 23%;
+}
+
+.brand-logo {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+}
+
+.brand-logo span { color: #b8d8a8; }
+
+.brand-content {
+    position: relative;
+    z-index: 2;
+    max-width: 520px;
+    margin: auto 0;
+    padding: 30px 0;
+}
+
+.brand-tag {
+    display: inline-block;
+    color: #c9e5bd;
+    background: #ffffff13;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.brand-content h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    line-height: 1.12;
+    margin: 25px 0;
+}
+
+.brand-content h1 em {
+    color: #c2dfa9;
+    font-weight: 600;
+}
+
+.brand-content p {
+    max-width: 390px;
+    color: #d0ded2;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.grocery-art {
+    margin: 35px 0 10px;
+    display: flex;
+    gap: 17px;
+    flex-wrap: wrap;
+}
+
+.grocery-item {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    background: #ffffff12;
+    border: 1px solid #ffffff20;
+    border-radius: 23px;
+    font-size: 37px;
+    animation: float 3s ease-in-out infinite;
+}
+
+.grocery-item:nth-child(2) { animation-delay: .3s; }
+.grocery-item:nth-child(3) { animation-delay: .6s; }
+.grocery-item:nth-child(4) { animation-delay: .9s; }
+
+.brand-footer {
+    color: #b8cbbd;
+    font-size: 12px;
+    position: relative;
+    z-index: 2;
+}
+
+/* LOGIN PANEL */
+
+.form-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at 90% 10%, #e5eee2, transparent 32%),
+        var(--cream);
+    animation: revealRight .9s ease both;
+}
+
+.form-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 38px;
+    background: white;
+    border: 1px solid #edf0e9;
+    border-radius: 25px;
+    box-shadow: 0 20px 65px #183b2b13;
+    animation: popUp .8s .25s ease both;
+}
+
+.mobile-logo {
+    display: none;
+    font-weight: 800;
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.form-kicker {
+    color: #63916b;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.form-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    margin: 13px 0 8px;
+    color: var(--green);
+}
+
+.form-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 27px;
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #405446;
+}
+
+.form-group input {
+    width: 100%;
+    height: 49px;
+    padding: 0 14px;
+    border: 1px solid #e0e7df;
+    border-radius: 10px;
+    background: #fbfcfa;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--green);
+    transition: .2s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #6c9b75;
+    box-shadow: 0 0 0 3px #6c9b751c;
+    background: white;
+}
+
+.form-group input::placeholder { color: #a6b0a7; }
+
+.submit-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 50px;
+    margin-top: 27px;
+    padding: 14px;
+    border: none;
+    border-radius: 11px;
+    background: var(--green);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.submit-btn:hover {
+    background: #28583e;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px #183b2b25;
+}
+
+.submit-btn:disabled {
+    opacity: .75;
+    cursor: wait;
+}
+
+.spinner {
+    display: none;
+    width: 17px;
+    height: 17px;
+    border: 2px solid #ffffff55;
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+}
+
+.submit-btn.loading .spinner { display: inline-block; }
+
+.auth-switch {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.auth-switch a {
+    color: #34704b;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.auth-switch a:hover { text-decoration: underline; }
+
+.message {
+    padding: 11px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.error { color: #a32626; background: #fff0ef; }
+.success { color: #216536; background: #e8f6eb; }
+
+/* ANIMATIONS */
+
+@keyframes revealLeft {
+    from { opacity: 0; transform: translateX(-45px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes revealRight {
+    from { opacity: 0; transform: translateX(45px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes popUp {
+    from { opacity: 0; transform: translateY(30px) scale(.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* RESPONSIVE */
+
+@media(min-width: 851px) {
+    .auth-layout { height: 100vh; }
+
+    .brand-panel {
+        padding-top: 25px;
+        padding-bottom: 20px;
+    }
+
+    .brand-content { padding: 20px 0; }
+
+    .brand-content h1 {
+        font-size: clamp(38px, 4.5vw, 58px);
+        margin: 16px 0;
+    }
+
+    .brand-content p { font-size: 13px; }
+
+    .grocery-art { margin-top: 20px; }
+
+    .grocery-item {
+        width: 62px;
+        height: 62px;
+        font-size: 30px;
+    }
+
+    .form-panel { padding: 12px 20px; }
+
+    .form-card { padding: 30px 32px; }
+}
+
+@media(max-height: 700px) and (min-width: 851px) {
+    .form-card { padding: 20px 30px; }
+    .form-description { margin-bottom: 17px; }
+    .form-group { margin-bottom: 13px; }
+    .form-group input { height: 42px; }
+    .submit-btn { min-height: 44px; margin-top: 15px; }
+    .auth-switch { margin-top: 15px; }
+}
+
+@media(max-width: 850px) {
+    .auth-layout { grid-template-columns: 1fr; }
+    .brand-panel { display: none; }
+
+    .form-panel {
+        min-height: 100svh;
+        padding: 25px 17px;
+    }
+
+    .form-card { max-width: 460px; }
+    .mobile-logo { display: block; }
+}
+
+@media(max-width: 420px) {
+    .form-card {
+        padding: 27px 21px;
+        border-radius: 19px;
+    }
+
+    .form-card h2 { font-size: 30px; }
+    .form-panel { padding: 16px 12px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="auth-layout">
+
+    <section class="brand-panel">
+
+        <div class="brand-logo">🥬 Fresh<span>Mart</span></div>
+
+        <div class="brand-content">
+
+            <span class="brand-tag">GOOD TO SEE YOU AGAIN</span>
+
+            <h1>Your favourites.<br><em>Just a login away.</em></h1>
+
+            <p>
+                Step back into FreshMart. Explore your everyday essentials,
+                discover something new and make your next shopping trip
+                a little more delightful.
+            </p>
+
+            <div class="grocery-art">
+                <div class="grocery-item">🥑</div>
+                <div class="grocery-item">🍊</div>
+                <div class="grocery-item">🥛</div>
+                <div class="grocery-item">🥬</div>
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            GOOD FOOD. GOOD MOOD. &nbsp; © FRESHMART
+        </div>
+
+    </section>
+
+
+    <main class="form-panel">
+
+        <section class="form-card">
+
+            <div class="mobile-logo">🥬 FreshMart</div>
+
+            <span class="form-kicker">WELCOME BACK TO FRESHMART</span>
+
+            <h2>Let's get shopping.</h2>
+
+            <p class="form-description">
+                Log in to your account and pick up right where you left off.
+            </p>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+
+            <form method="POST"
+                  action="{{ url_for('login') }}"
+                  id="loginForm">
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="you@gmail.com"
+                        required
+                        autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                        autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span class="btn-text">Log in to FreshMart →</span>
+                    <span class="spinner"></span>
+                </button>
+
+            </form>
+
+            <div class="auth-switch">
+                New to FreshMart?
+                <a href="{{ url_for('register') }}">Create an account</a>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+const form = document.getElementById("loginForm");
+const submitBtn = document.getElementById("submitBtn");
+
+form.addEventListener("submit", function(event) {
+    if (!form.checkValidity()) {
+        event.preventDefault();
+        form.reportValidity();
+        return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.classList.add("loading");
+    submitBtn.querySelector(".btn-text").textContent = "Logging in...";
+});
+</script>
+
+</body>
+</html>

@@ -21,11 +21,29 @@ from email_validator import validate_email, EmailNotValidError
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = os.environ.get(
-    "SECRET_KEY", "change-this-secret-key-before-deployment"
-)
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///freshmart.db"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY")
+
+database_url = os.environ.get("DATABASE_URL")
+
+if database_url:
+    if database_url.startswith("postgres://"):
+        database_url = database_url.replace(
+            "postgres://", "postgresql+psycopg://", 1
+        )
+    elif database_url.startswith("postgresql://"):
+        database_url = database_url.replace(
+            "postgresql://", "postgresql+psycopg://", 1
+        )
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = database_url
+else:
+    # Local development database
+    app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///freshmart.db"
+
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+    "pool_pre_ping": True
+}
 
 db = SQLAlchemy(app)
 
@@ -513,29 +531,6 @@ def clear_cart():
 
 with app.app_context():
     db.create_all()
-
-    # Add SKU to an existing Product table without deleting data.
-    columns = db.session.execute(
-        db.text("PRAGMA table_info(product)")
-    ).fetchall()
-
-    column_names = [column[1] for column in columns]
-
-    if "sku" not in column_names:
-        db.session.execute(
-            db.text("ALTER TABLE product ADD COLUMN sku VARCHAR(80)")
-        )
-        db.session.commit()
-
-    db.session.execute(
-        db.text(
-            "CREATE UNIQUE INDEX IF NOT EXISTS "
-            "ix_product_sku ON product (sku)"
-        )
-    )
-    db.session.commit()
-
-
 
 if __name__ == "__main__":
     app.run(debug=True)
